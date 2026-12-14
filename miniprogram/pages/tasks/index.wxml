@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="title">农事提醒</view>
+  <view class="sub">{{regionDesc}}</view>
+
+  <view class="card">
+    <picker mode="selector" range="{{regions}}" range-key="name" value="{{regionIndex}}" bindchange="onRegionChange">
+      <view class="picker">📍 我的区域：{{region}}　点击切换 ›</view>
+    </picker>
+    <view class="muted" style="margin-top:12rpx;">当前节气：{{currentTerm.name}} · {{currentTerm.tip}}</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="strong">🌾 本地农事建议</text>
+      <view class="spacer"></view>
+      <button size="mini" class="gen-btn" bindtap="addSuggestions">一键导入</button>
+    </view>
+    <view wx:for="{{suggestions}}" wx:key="id" class="suggest">· {{item.title}}</view>
+  </view>
+
+  <view class="card">
+    <input class="input" placeholder="农事事项，如：给油菜追肥" bindinput="onInput" value="{{title}}" />
+    <view class="row">
+      <picker mode="selector" range="{{termNames}}" bindchange="onTermChange">
+        <view class="picker small">关联节气：{{term || '可选'}}</view>
+      </picker>
+      <picker mode="date" bindchange="onDateChange">
+        <view class="picker small">{{dueDate || '截止日期'}}</view>
+      </picker>
+    </view>
+    <button class="btn" bindtap="addTask" style="margin-top:16rpx;">添加提醒</button>
+  </view>
+
+  <view wx:if="{{!tasks.length}}" class="empty">还没有农事提醒，试试「一键导入」</view>
+
+  <view wx:for="{{tasks}}" wx:key="id" class="card {{item.done ? 'done' : ''}}">
+    <view class="row">
+      <checkbox checked="{{item.done}}" data-id="{{item.id}}" bindtap="toggle" />
+      <view style="flex:1;">
+        <view class="task-title">{{item.title}}</view>
+        <view class="muted">
+          <text wx:if="{{item.term}}" class="tag">{{item.term}}</text>
+          <text wx:if="{{item.due_date}}">　📅 {{item.due_date}}</text>
+        </view>
+      </view>
+      <button size="mini" class="btn danger" data-id="{{item.id}}" bindtap="remove">删除</button>
+    </view>
+  </view>
+</view>

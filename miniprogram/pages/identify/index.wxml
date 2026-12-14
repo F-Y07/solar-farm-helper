@@ -1,0 +1,69 @@
+<view class="page">
+  <view class="title">AI 识物</view>
+  <view class="sub">拍图识别作物与天气，沉淀田间图鉴</view>
+
+  <view class="mode-tabs">
+    <button size="mini" class="mode-tab {{tab === 'recognize' ? 'active' : ''}}" data-tab="recognize" bindtap="onTab">智能识别</button>
+    <button size="mini" class="mode-tab {{tab === 'gallery' ? 'active' : ''}}" data-tab="gallery" bindtap="onTab">示例图鉴</button>
+    <button size="mini" class="mode-tab {{tab === 'records' ? 'active' : ''}}" data-tab="records" bindtap="onTab">我的记录 {{records.length}}</button>
+  </view>
+
+  <view wx:if="{{tab === 'recognize'}}">
+    <view class="card">
+      <view class="upload" bindtap="chooseImage">
+        <image wx:if="{{imagePath}}" src="{{imagePath}}" mode="widthFix" style="width:100%;border-radius:16rpx;" />
+        <view wx:else class="upload-empty">
+          <view style="font-size:80rpx;">📷</view>
+          <view>点击拍照 / 选择图片</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{result}}" class="card result">
+      <view class="row">
+        <text style="font-size:80rpx;">{{result.emoji}}</text>
+        <view style="flex:1;">
+          <view class="row"><text class="strong">{{result.name}}</text><text class="tag">{{result.category}}</text></view>
+          <view class="muted">{{result.engine}} · {{result.confidence}}%</view>
+        </view>
+      </view>
+      <view class="block"><text class="strong">🔎 识别特征</text><view class="muted">{{result.feature}}</view></view>
+      <view class="block advice"><text class="strong">🌱 农事建议</text><view class="muted">{{result.advice}}</view></view>
+    </view>
+
+    <view class="card">
+      <input class="input" placeholder="名称" value="{{name}}" bindinput="onName" />
+      <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategory">
+        <view class="picker">类别：{{category}}　点击切换 ›</view>
+      </picker>
+      <input class="input" placeholder="观察备注（可选）" value="{{note}}" bindinput="onNote" style="margin-top:16rpx;" />
+      <button class="btn" bindtap="save" style="margin-top:16rpx;">💾 保存为田间记录</button>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'gallery'}}">
+    <view wx:for="{{samples}}" wx:key="id" class="card sample" data-id="{{item.id}}" bindtap="recognizeSample">
+      <text style="font-size:56rpx;">{{item.emoji}}</text>
+      <view style="flex:1;">
+        <view class="strong">{{item.name}}</view>
+        <view class="muted">{{item.category}} · 点击体验识别</view>
+      </view>
+      <text>›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'records'}}">
+    <view wx:if="{{!records.length}}" class="empty">还没有识物记录</view>
+    <view wx:for="{{records}}" wx:key="id" class="card">
+      <view class="row">
+        <image wx:if="{{item.image_url}}" src="{{item.image_url}}" class="thumb" />
+        <view wx:else class="thumb placeholder">🌿</view>
+        <view style="flex:1;">
+          <view class="row"><text class="strong">{{item.name}}</text><text class="tag">{{item.category}}</text></view>
+          <view class="muted">{{item.note}}</view>
+        </view>
+        <button size="mini" class="btn danger" data-id="{{item.id}}" bindtap="remove">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

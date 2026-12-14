@@ -1,0 +1,7 @@
+.picker { border:2rpx solid #e6ece4; border-radius:16rpx; padding:18rpx 20rpx; font-size:28rpx; background:#fff; }
+.picker.small { flex:1; font-size:24rpx; margin-right:12rpx; }
+.strong { font-size:30rpx; font-weight:700; }
+.gen-btn { background:#2e7d32; color:#fff; border-radius:999rpx; font-size:24rpx; }
+.suggest { font-size:26rpx; color:#6b7568; line-height:2; margin-top:8rpx; }
+.task-title { font-size:28rpx; font-weight:600; line-height:1.5; }
+.done .task-title { text-decoration:line-through; color:#6b7568; }

@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/terms/index",
+    "pages/proverb/index",
+    "pages/tasks/index",
+    "pages/identify/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2e7d32",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "节气农事助手",
+    "backgroundColor": "#f5f7f4",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#6b7568",
+    "selectedColor": "#2e7d32",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/terms/index", "text": "节气" },
+      { "pagePath": "pages/proverb/index", "text": "农谚" },
+      { "pagePath": "pages/tasks/index", "text": "农事" },
+      { "pagePath": "pages/identify/index", "text": "识物" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

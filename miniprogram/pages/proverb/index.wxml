@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="title">农谚解读</view>
+  <view class="sub">古人经验总结，一句话看懂时令与农事</view>
+
+  <view class="card">
+    <input class="input" placeholder="🔍 搜节气、农谚或农活" bindinput="onInput" value="{{keyword}}" />
+    <view class="season-tabs">
+      <button wx:for="{{seasons}}" wx:key="*this" size="mini"
+        class="season-tab {{activeSeason === item ? 'active' : ''}}"
+        data-season="{{item}}" bindtap="onSeasonTap">{{item}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{!list.length}}" class="empty">没有匹配的农谚</view>
+
+  <view wx:for="{{list}}" wx:key="name" class="card">
+    <view class="row">
+      <text class="tag">{{item.emoji}} {{item.name}}</text>
+      <text class="muted">{{item.season}}季 · {{item.date}}</text>
+    </view>
+    <view class="proverb">“{{item.proverb}}”</view>
+    <view class="muted note">{{item.proverbNote}}</view>
+    <view class="muted note">🌱 {{item.tip}}</view>
+    <button size="mini" class="add-btn" data-term="{{item.name}}" bindtap="onAddTask">＋ 加入农事</button>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-top">
+      <text class="badge">{{selected === currentIdx ? '当前节气' : '节气详情'}}</text>
+      <text>距下一节气 {{nextDays}} 天</text>
+    </view>
+    <view class="hero-main">
+      <text class="emoji">{{current.emoji}}</text>
+      <view>
+        <view class="hero-title">{{current.name}}</view>
+        <view class="hero-meta">{{current.season}}季 · {{current.date}}</view>
+      </view>
+    </view>
+    <view class="hero-phenology">三候：{{current.phenology}}</view>
+    <view class="hero-tip">🌱 {{current.tip}}</view>
+  </view>
+
+  <view class="section-title">二十四节气</view>
+  <view class="season-tabs">
+    <button wx:for="{{seasons}}" wx:key="*this" size="mini"
+      class="season-tab {{activeSeason === item ? 'active' : ''}}"
+      data-season="{{item}}" bindtap="onSeasonTap">{{item}}</button>
+  </view>
+
+  <view class="grid">
+    <view wx:for="{{filtered}}" wx:key="name" class="grid-item {{selected === item._idx ? 'selected' : ''}}"
+      data-idx="{{item._idx}}" bindtap="onTermTap">
+      <text class="grid-emoji">{{item.emoji}}</text>
+      <text class="grid-name">{{item.name}}</text>
+      <text class="grid-date">{{item.date}}</text>
+      <view wx:if="{{item._now}}" class="dot"></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="muted">农谚 · {{current.name}}</view>
+    <view class="proverb">“{{current.proverb}}”</view>
+    <view class="muted">{{current.proverbNote || current.farming_tip}}</view>
+  </view>
+</view>
