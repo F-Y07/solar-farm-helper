@@ -142,15 +142,12 @@ supabase functions deploy identify --no-verify-jwt
 
 1. GitHub 新建仓库，例如 `solar-farm-helper`。
 2. `vite.config.js` 默认使用相对路径 `base: './'`，资源在根路径和仓库子路径下都能正确加载，无需按仓库名修改。
-3. 推送代码：
+3. 推送代码（本地仓库已 init 并 commit，只需建好仓库后执行后两条）：
    ```bash
-   git init
-   git add .
-   git commit -m "feat: 节气农事助手 Vue3 + Supabase"
-   git branch -M main
    git remote add origin https://github.com/<用户名>/<仓库名>.git
    git push -u origin main
    ```
+   若在新环境未初始化，可先运行 `bash deploy-github.sh <用户名> <仓库名>` 自动完成 build + init + commit。
 4. 仓库 **Settings → Secrets and variables → Actions**，添加 `VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`。
 5. **Settings → Pages → Build and deployment**，Source 选 **GitHub Actions**。
 6. 推送后 Actions 自动构建发布，访问 `https://<用户名>.github.io/<仓库名>/`。
